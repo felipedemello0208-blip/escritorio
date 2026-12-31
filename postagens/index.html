@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Postagens</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#103B32">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png">
+<style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-content:center;justify-items:center;gap:18px;padding:28px;background:#103B32;color:#F6F2E9;font:17px/1.5 system-ui,sans-serif;text-align:center}
+img{width:120px;border-radius:28px}h1{font-size:26px;margin:0}p{margin:0;max-width:34ch}form{display:grid;gap:12px;width:min(340px,86vw)}
+input,button{font:inherit;border:0;border-radius:16px;padding:15px 18px;width:100%}input{background:#F6F2E9;color:#111}button{background:#C99A47;color:#1b1406;font-weight:700}.leve{background:none;color:#F6F2E9;font-weight:400}[hidden]{display:none}</style></head>
+<body><img src="icone-192.png" alt=""><h1>Postagens</h1><p id="msg" role="status"></p>
+<form id="f"><input id="u" type="url" placeholder="Cole o endereço aqui" aria-label="Endereço do app" autocomplete="off"><button>Salvar e abrir</button></form>
+<button id="abrir" hidden>Abrir</button><button id="trocar" class="leve" hidden>Trocar o endereço</button>
+<script>
+const $=i=>document.getElementById(i),ler=()=>{try{return localStorage.getItem('postagens')||''}catch{return''}};
+const vale=t=>{try{const u=new URL(t);return u.origin==='https://script.google.com'&&u.pathname.startsWith('/macros/')&&u.searchParams.get('k')?u.href:''}catch{return''}};
+function tela(novo){const t=!novo&&ler();$('f').hidden=!!t;$('abrir').hidden=$('trocar').hidden=!t;$('msg').textContent=t?'':'Só desta vez: cole o endereço do app de postagens. Ele fica guardado só neste celular.'}
+$('f').onsubmit=e=>{e.preventDefault();const u=vale($('u').value.trim());if(!u){$('msg').textContent='Esse não é o endereço do app de postagens. Ele começa com script.google.com e precisa ser copiado inteiro.';return}
+ try{localStorage.setItem('postagens',u)}catch{}$('u').value='';tela();location.href=u};
+$('abrir').onclick=()=>{location.href=ler()};$('trocar').onclick=()=>tela(1);
+tela();if(ler()&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')location.href=ler();
+</script></body></html>
