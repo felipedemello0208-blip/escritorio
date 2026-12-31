@@ -1,5 +1,5 @@
 // Guarda o programa para abrir sem internet e recebe PDF compartilhado de outros apps. Nenhum dado de cliente passa por aqui além desse PDF, apagado assim que o app o lê.
-const V='nexo-7',BASE=['./','index.html','app.js','leitor.js','pdf.js','pdf-motor.js','estilo.css','letra.woff2','manifest.webmanifest','icone-192.png'];
+const V='nexo-8',BASE=['./','index.html','app.js','leitor.js','pdf.js','pdf-motor.js','estilo.css','letra.woff2','manifest.webmanifest','icone-192.png'];
 addEventListener('install',e=>{skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(BASE)))});
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('nexo-')&&x!==V&&x!=='nexo-recebido').map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{const u=new URL(e.request.url);
