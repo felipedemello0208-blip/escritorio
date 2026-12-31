@@ -41,3 +41,5 @@ dialog{border:0;margin:auto auto 0;width:100%;max-width:640px;max-height:93dvh;b
 .vazio{background:var(--card);border-radius:28px;padding:24px 20px;display:grid;gap:14px}.res{background:var(--card2);border-radius:22px;padding:16px;display:grid;gap:9px}.res div{display:flex;justify-content:space-between;gap:14px}.res b{white-space:nowrap;font-variant-numeric:tabular-nums}.res .tot{font-size:23px;border-top:1px solid var(--linha);padding-top:11px}
 .entrada{min-height:100dvh;display:grid;align-content:center;gap:18px;max-width:420px;margin:auto;padding:24px}.entrada img{width:88px;border-radius:26px}.cores{display:flex;gap:12px}.cores button{width:46px;height:46px;border-radius:50%}.cores .on{outline:3px solid var(--ink);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#lido{margin:-4px 0 0;font-size:14px;line-height:1.4;opacity:.8}#lido:empty{display:none}#lido.avl{opacity:1;color:#FF9E86;font-weight:600}
+input.lido,select.lido{box-shadow:inset 0 0 0 2px #8ADBAC}
